@@ -1,0 +1,246 @@
+.todo-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border-bottom: 1px solid var(--wa-grey-light);
+  background: var(--wa-white);
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item:hover {
+  background: var(--wa-grey-light);
+}
+
+.todo-item.completed {
+  opacity: 0.7;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--wa-grey-dark);
+}
+
+.todo-content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  flex: 1;
+  min-width: 0;
+}
+
+.check-btn {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--wa-grey-medium);
+  border-radius: 50%;
+  background: var(--wa-white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: all 0.2s ease;
+}
+
+.check-btn:hover {
+  border-color: var(--wa-green);
+  transform: scale(1.1);
+}
+
+.check-btn.checked {
+  background: var(--wa-green);
+  border-color: var(--wa-green);
+  color: var(--wa-white);
+}
+
+.todo-text-container {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-text {
+  font-size: var(--font-size-base);
+  line-height: 1.4;
+  color: var(--wa-black);
+  margin-bottom: var(--spacing-xs);
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.todo-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  color: var(--wa-grey-dark);
+}
+
+.todo-time {
+  opacity: 0.8;
+}
+
+.edited-indicator {
+  opacity: 0.6;
+}
+
+.edit-container {
+  width: 100%;
+}
+
+.edit-input {
+  width: 100%;
+  border: 2px solid var(--wa-green);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  line-height: 1.4;
+  resize: vertical;
+  min-height: 40px;
+  max-height: 120px;
+  background: var(--wa-white);
+  color: var(--wa-black);
+  outline: none;
+}
+
+.edit-input:focus {
+  box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
+}
+
+.edit-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-sm);
+}
+
+.edit-save-btn,
+.edit-cancel-btn {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  transition: all 0.2s ease;
+}
+
+.edit-save-btn {
+  background: var(--wa-green);
+  color: var(--wa-white);
+}
+
+.edit-save-btn:hover:not(:disabled) {
+  background: var(--wa-green-dark);
+}
+
+.edit-save-btn:disabled {
+  background: var(--wa-grey-medium);
+  cursor: not-allowed;
+}
+
+.edit-cancel-btn {
+  background: var(--wa-grey-medium);
+  color: var(--wa-white);
+}
+
+.edit-cancel-btn:hover {
+  background: #ff4757;
+}
+
+.todo-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.todo-item:hover .todo-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  padding: var(--spacing-sm);
+  border: none;
+  background: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--wa-grey-dark);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn:hover {
+  background: var(--wa-white);
+  transform: scale(1.1);
+}
+
+.edit-btn:hover {
+  color: var(--wa-blue);
+}
+
+.delete-btn:hover {
+  color: #ff4757;
+}
+
+/* Mobile optimizations */
+@media (max-width: 767px) {
+  .todo-actions {
+    opacity: 1; /* Always show on mobile */
+  }
+
+  .action-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .check-btn {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Tablet styles */
+@media (min-width: 768px) {
+  .todo-item {
+    padding: var(--spacing-lg);
+  }
+
+  .todo-text {
+    font-size: var(--font-size-lg);
+  }
+
+  .check-btn {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 1024px) {
+  .todo-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Animation for completing tasks */
+@keyframes completeTask {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.check-btn.checked {
+  animation: completeTask 0.3s ease;
+}

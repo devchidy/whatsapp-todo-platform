@@ -1,0 +1,126 @@
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--wa-teal) 0%, var(--wa-green-dark) 100%);
+  position: relative;
+}
+
+.app-container {
+  max-width: 100vw;
+  margin: 0 auto;
+  background: var(--wa-background);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.app-main {
+  flex: 1;
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.filter-tabs {
+  display: flex;
+  background: var(--wa-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xs);
+  box-shadow: var(--shadow-sm);
+  gap: var(--spacing-xs);
+}
+
+.filter-tab {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--wa-grey-dark);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.filter-tab:hover {
+  background: var(--wa-grey-light);
+  color: var(--wa-teal);
+}
+
+.filter-tab.active {
+  background: var(--wa-green);
+  color: var(--wa-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.app-footer {
+  margin-top: auto;
+  padding: var(--spacing-md) 0;
+  text-align: center;
+}
+
+.clear-completed-btn {
+  background: var(--wa-white);
+  color: var(--wa-grey-dark);
+  border: 1px solid var(--wa-grey-medium);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-xl);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.clear-completed-btn:hover {
+  background: #ff4757;
+  color: var(--wa-white);
+  border-color: #ff4757;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Tablet styles */
+@media (min-width: 768px) {
+  .app-container {
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-main {
+    padding: var(--spacing-lg);
+  }
+
+  .filter-tab {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-base);
+  }
+}
+
+/* Desktop styles */
+@media (min-width: 1024px) {
+  .app-container {
+    max-width: 1000px;
+  }
+
+  .app-main {
+    padding: var(--spacing-xl);
+    gap: var(--spacing-xl);
+  }
+
+  .filter-tabs {
+    align-self: center;
+    min-width: 400px;
+  }
+}
